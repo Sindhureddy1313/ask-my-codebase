@@ -1,0 +1,45 @@
+spring:
+  application:
+    name: ask-my-codebase
+  datasource:
+    url: jdbc:postgresql://localhost:5432/ragdb
+    username: rag
+    password: #Your database password here
+  ai:
+    model:
+      chat: openAi
+      embedding: ollama
+    openai:
+      api-key: #Your OpenAI API key here
+      base-url: https://generativelanguage.googleapis.com/v1beta/openai
+      chat:
+        completions-path: /chat/completions
+        options:
+          model: gemini-2.0-flash-lite
+          temperature: 0.2
+    ollama:
+      base-url: http://localhost:11434
+      embedding:
+        options:
+          model: nomic-embed-text
+    vectorstore:
+      pgvector:
+        initialize-schema: true
+        index-type: hnsw
+        distance-type: cosine_distance
+        dimensions: 768
+
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info
+
+logging:
+  level:
+    org.springframework.ai: INFO
+    com.askmycodebase: DEBUG
